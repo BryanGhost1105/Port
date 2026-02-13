@@ -1,0 +1,1505 @@
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend Architect | High-Performance Interfaces</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Manrope:wght@300;400;500;600&amp;display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050505;
+            color: #e5e5e5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .font-display {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        /* Responsive Typography */
+        @media (max-width: 640px) {
+            html {
+                font-size: 15px;
+            }
+        }
+
+        .grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Disable animations on mobile for performance */
+        @media (max-width: 640px) {
+            .reveal {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-100 {
+            transition-delay: 100ms;
+        }
+
+        .delay-200 {
+            transition-delay: 200ms;
+        }
+
+        .delay-300 {
+            transition-delay: 300ms;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #404040;
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes float-delayed {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .animate-float-delayed {
+            animation: float-delayed 7s ease-in-out infinite;
+        }
+
+        /* Disable floating animations on mobile */
+        @media (max-width: 768px) {
+
+            .animate-float,
+            .animate-float-delayed {
+                animation: none;
+            }
+        }
+
+        /* Infinite Scroll Animation */
+        @keyframes scroll-left {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        @keyframes scroll-right {
+            0% {
+                transform: translateX(-50%);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        .scroller-content {
+            display: flex;
+            gap: 1rem;
+            width: max-content;
+        }
+
+        @media (min-width: 640px) {
+            .scroller-content {
+                gap: 1.5rem;
+            }
+        }
+
+        .animate-scroll-left {
+            animation: scroll-left 60s linear infinite;
+        }
+
+        .animate-scroll-right {
+            animation: scroll-right 60s linear infinite;
+        }
+
+        @keyframes slow-pulse {
+
+            0%,
+            100% {
+                opacity: 0.1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.15;
+                transform: scale(1.1);
+            }
+        }
+
+        .animate-slow-pulse {
+            animation: slow-pulse 8s ease-in-out infinite;
+        }
+
+        .syntax-purple {
+            color: #c084fc;
+        }
+
+        .syntax-blue {
+            color: #60a5fa;
+        }
+
+        .syntax-green {
+            color: #4ade80;
+        }
+
+        .syntax-gray {
+            color: #6b7280;
+        }
+
+        /* Mobile Menu Transition */
+        #mobile-menu {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+            height: calc(100vh - 70px);
+        }
+
+        #mobile-menu.hidden-menu {
+            transform: translateY(-20px);
+            opacity: 0;
+            pointer-events: none;
+            visibility: hidden;
+        }
+
+        #mobile-menu.visible-menu {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+            visibility: visible;
+        }
+
+        /* Counter Animation */
+        @keyframes counter-pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        .counter.animated {
+            animation: counter-pulse 0.5s ease-in-out;
+        }
+
+        /* Touch-friendly improvements */
+        @media (hover: none) and (pointer: coarse) {
+
+            /* Increase tap targets on touch devices */
+            a,
+            button {
+                min-height: 44px;
+                min-width: 44px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body class="selection:bg-emerald-500/30 selection:text-white">
+
+    <div class="grain"></div>
+
+    <!-- Navigation -->
+    <nav
+        class="fixed top-0 left-0 right-0 z-50 w-full px-4 sm:px-6 py-4 backdrop-blur-lg bg-black/70 border-b border-white/10 shadow-lg shadow-black/40 supports-[backdrop-filter]:bg-black/30">
+        <div class="max-w-screen-2xl mx-auto flex justify-between items-center h-[38px] sm:h-auto">
+            <a href="#"
+                class="text-xl font-medium tracking-tighter uppercase z-50 relative flex items-center gap-2 group">
+                <span
+                    class="w-8 h-8 bg-white text-black flex items-center justify-center rounded-sm font-bold text-sm group-hover:scale-110 transition-transform duration-300">JO</span>
+            </a>
+
+            <div
+                class="hidden md:flex items-center gap-8 text-xs font-medium tracking-widest uppercase text-neutral-400">
+                <a href="#services" class="hover:text-white transition-colors duration-300">Expertise</a>
+                <a href="#work" class="hover:text-white transition-colors duration-300">Selected Work</a>
+                <a href="#impact" class="hover:text-white transition-colors duration-300">Impact</a>
+                <a href="#about" class="hover:text-white transition-colors duration-300">About</a>
+            </div>
+
+            <a href="https://wa.me/2349038986245" target="_blank"
+                class="hidden md:flex items-center gap-2 text-xs font-bold uppercase tracking-widest bg-white text-black px-5 py-2.5 rounded-sm hover:bg-neutral-200 transition-all hover:scale-105 active:scale-95">
+                Start Project
+            </a>
+
+            <!-- Hamburger Button -->
+            <button id="menu-btn"
+                class="md:hidden flex items-center justify-center text-white p-1 z-50 relative focus:outline-none w-10 h-10 bg-white/5 rounded-sm"
+                aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle menu">
+                <svg id="open-icon" class="inline-block" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                    xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                <svg id="close-icon" class="inline-block hidden text-neutral-400" width="22" height="22"
+                    viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu"
+            class="hidden-menu fixed top-[70px] left-0 right-0 w-full bg-[#050505] border-t border-neutral-900 flex flex-col p-6 overflow-y-auto">
+            <div class="flex flex-col gap-6 mt-4">
+                <a href="#services"
+                    class="text-2xl font-medium text-neutral-400 hover:text-white pb-4 border-b border-neutral-800 transition-colors">Expertise</a>
+                <a href="#work"
+                    class="text-2xl font-medium text-neutral-400 hover:text-white pb-4 border-b border-neutral-800 transition-colors">Selected
+                    Work</a>
+                <a href="#impact"
+                    class="text-2xl font-medium text-neutral-400 hover:text-white pb-4 border-b border-neutral-800 transition-colors">Impact</a>
+                <a href="#about"
+                    class="text-2xl font-medium text-neutral-400 hover:text-white pb-4 border-b border-neutral-800 transition-colors">About</a>
+                <a href="https://wa.me/2349038986245" target="_blank"
+                    class="w-full text-center bg-white text-black font-bold uppercase tracking-widest text-sm py-4 rounded-sm mt-4 hover:bg-neutral-200 transition-colors">Start
+                    Project</a>
+
+                <div class="mt-auto pt-8 flex gap-6 justify-center text-neutral-500">
+                    <iconify-icon icon="solar:brand-github-linear" width="24"></iconify-icon>
+                    <iconify-icon icon="solar:brand-twitter-linear" width="24"></iconify-icon>
+                    <iconify-icon icon="solar:brand-linkedin-linear" width="24"></iconify-icon>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header
+        class="relative min-h-[100dvh] flex flex-col justify-center px-4 sm:px-6 pt-20 sm:pt-28 pb-12 overflow-hidden">
+        <!-- Decorative background illustration (subtle, behind content) -->
+        <div class="absolute inset-0 z-0 pointer-events-none opacity-30 sm:opacity-50">
+            <svg class="w-full h-full" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg"
+                preserveAspectRatio="xMidYMid slice">
+                <defs>
+                    <linearGradient id="g1" x1="0" x2="1">
+                        <stop offset="0%" stop-color="#0ea5a4" stop-opacity="0.06" />
+                        <stop offset="100%" stop-color="#6366f1" stop-opacity="0.06" />
+                    </linearGradient>
+                </defs>
+                <rect width="1200" height="800" fill="url(#g1)" />
+                <g transform="translate(200,120)" fill="#ffffff" fill-opacity="0.02">
+                    <circle cx="100" cy="80" r="120" />
+                    <circle cx="520" cy="220" r="180" />
+                    <circle cx="920" cy="60" r="90" />
+                </g>
+                <g transform="translate(0,520)" fill="#ffffff" fill-opacity="0.02">
+                    <circle cx="240" cy="80" r="140" />
+                    <circle cx="760" cy="30" r="100" />
+                </g>
+            </svg>
+        </div>
+        <!-- Abstract Parallax Background Elements -->
+        <div
+            class="parallax-bg animate-slow-pulse absolute top-0 right-0 w-[300px] sm:w-[800px] h-[300px] sm:h-[800px] bg-indigo-900/10 rounded-full blur-[60px] sm:blur-[120px] pointer-events-none translate-x-1/4 -translate-y-1/4">
+        </div>
+        <div
+            class="parallax-bg animate-slow-pulse absolute bottom-0 left-0 w-[250px] sm:w-[600px] h-[250px] sm:h-[600px] bg-emerald-900/10 rounded-full blur-[60px] sm:blur-[100px] pointer-events-none -translate-x-1/4 translate-y-1/4 animation-delay-2000">
+        </div>
+
+        <div
+            class="max-w-screen-2xl mx-auto w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center mt-8 sm:mt-0">
+            <div class="lg:col-span-7 space-y-6 sm:space-y-8 text-center lg:text-left">
+                <div class="reveal flex justify-center lg:justify-start">
+                    <div
+                        class="inline-flex items-center gap-3 px-3 py-1.5 rounded-full border border-neutral-800 bg-neutral-900/50 text-[10px] sm:text-xs font-medium text-neutral-400 backdrop-blur-sm tracking-wide uppercase hover:border-emerald-500/30 transition-colors">
+                        <span class="relative flex h-2 w-2">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </span>
+                        Accepting New Clients
+                    </div>
+                </div>
+
+                <h1
+                    class="reveal delay-100 text-4xl sm:text-6xl md:text-6xl lg:text-7xl font-medium tracking-tighter leading-[1.1] sm:leading-[0.95] text-white">
+                    I build interfaces that <br class="hidden sm:block">
+                    <span class="text-neutral-500">mean business.</span>
+                </h1>
+
+                <p
+                    class="reveal delay-200 text-base sm:text-xl text-neutral-400 max-w-xl leading-relaxed font-light mx-auto lg:mx-0">
+                    Frontend architect focused on performance, responsiveness, and conversion.
+
+                <div
+                    class="reveal delay-300 flex flex-col sm:flex-row gap-4 pt-4 justify-center lg:justify-start w-full sm:w-auto">
+                    <a href="#work"
+                        class="px-8 py-4 bg-white text-black font-semibold text-sm tracking-wide rounded-sm hover:bg-neutral-200 transition-colors w-full sm:w-auto text-center">
+                        View Selected Work
+                    </a>
+                    <a href="https://wa.me/2349038986245" target="_blank"
+                        class="px-8 py-4 border border-neutral-800 text-white font-medium text-sm tracking-wide rounded-sm hover:bg-neutral-900 transition-colors flex items-center justify-center gap-2 w-full sm:w-auto group">
+                        Get a Quote <iconify-icon icon="solar:arrow-right-linear" width="18"
+                            class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+                    </a>
+                </div>
+
+                <div
+                    class="reveal delay-300 pt-8 flex flex-wrap justify-center lg:justify-start items-center gap-x-6 gap-y-3 text-neutral-500 text-[10px] sm:text-xs uppercase tracking-widest">
+                    <span class="flex items-center gap-2"><iconify-icon icon="solar:check-circle-linear"
+                            class="text-emerald-500"></iconify-icon> Remote Ready</span>
+                    <span class="flex items-center gap-2"><iconify-icon icon="solar:code-square-linear"
+                            class="text-indigo-400"></iconify-icon> Frontend Specialist</span>
+                    <span class="flex items-center gap-2"><iconify-icon icon="solar:rocket-linear"
+                            class="text-orange-400"></iconify-icon> Conversion Focused</span>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 relative reveal delay-200 hidden lg:block perspective-[1000px]">
+                <!-- DOM Illustration -->
+                <div class="relative w-full aspect-square flex items-center justify-center p-4 scale-90 xl:scale-100">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-tr from-indigo-500/20 via-transparent to-emerald-500/20 blur-3xl rounded-full animate-pulse">
+                    </div>
+
+                    <div
+                        class="absolute top-4 left-0 right-12 bg-[#0F0F0F] border border-neutral-800 rounded-lg shadow-2xl overflow-hidden animate-float-delayed transform rotate-y-3">
+                        <div class="flex items-center gap-1.5 px-4 py-3 bg-[#161616] border-b border-neutral-800">
+                            <div class="w-2.5 h-2.5 rounded-full bg-red-500/50"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-yellow-500/50"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-green-500/50"></div>
+                            <div class="ml-4 text-[10px] text-neutral-500 font-mono">Card.tsx</div>
+                        </div>
+                        <div class="p-4 font-mono text-[10px] leading-relaxed text-neutral-400 opacity-90">
+                            <div class="flex"><span class="syntax-purple mr-2">export</span> <span
+                                    class="syntax-blue">function</span> <span
+                                    class="text-yellow-100 ml-2">RevenueCard</span>() {</div>
+                            <div class="pl-4 flex"><span class="syntax-purple mr-2">return</span> (</div>
+                            <div class="pl-8 flex">&lt;<span class="syntax-green">div</span> <span
+                                    class="syntax-blue">className</span>="<span class="text-orange-300">p-6
+                                    bg-dark</span>"&gt;</div>
+                            <div class="pl-12 flex">&lt;<span class="syntax-green">h3</span>&gt;Total Revenue&lt;/<span
+                                    class="syntax-green">h3</span>&gt;</div>
+                            <div class="pl-12 flex">&lt;<span class="syntax-green">div</span> <span
+                                    class="syntax-blue">className</span>="<span class="text-orange-300">flex
+                                    gap-2</span>"&gt;</div>
+                            <div class="pl-16 flex">&lt;<span class="syntax-green">span</span>&gt;$124,500&lt;/<span
+                                    class="syntax-green">span</span>&gt;</div>
+                            <div class="pl-16 flex">&lt;<span class="syntax-green">Badge</span> <span
+                                    class="syntax-blue">trend</span>="<span class="text-orange-300">up</span>" /&gt;
+                            </div>
+                            <div class="pl-12 flex">&lt;/<span class="syntax-green">div</span>&gt;</div>
+                            <div class="pl-8 flex">&lt;/<span class="syntax-green">div</span>&gt;</div>
+                            <div class="pl-4">);</div>
+                            <div>}</div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="absolute bottom-12 -right-2 w-64 bg-[#0A0A0A]/90 backdrop-blur-xl border border-neutral-700/50 rounded-lg shadow-2xl p-5 animate-float z-20">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <p class="text-[10px] uppercase tracking-widest text-neutral-500 font-semibold">Current
+                                    MRR</p>
+                                <h3 class="text-2xl font-bold text-white mt-1">$124,500</h3>
+                            </div>
+                            <div
+                                class="w-8 h-8 rounded bg-emerald-500/10 flex items-center justify-center text-emerald-500">
+                                <iconify-icon icon="solar:wallet-money-linear" width="18"></iconify-icon>
+                            </div>
+                        </div>
+                        <div class="flex items-end gap-1 h-8 mb-4">
+                            <div class="w-1/6 bg-neutral-800 rounded-sm h-[40%]"></div>
+                            <div class="w-1/6 bg-neutral-800 rounded-sm h-[60%]"></div>
+                            <div class="w-1/6 bg-neutral-800 rounded-sm h-[30%]"></div>
+                            <div class="w-1/6 bg-neutral-800 rounded-sm h-[50%]"></div>
+                            <div class="w-1/6 bg-neutral-800 rounded-sm h-[75%]"></div>
+                            <div class="w-1/6 bg-emerald-500 rounded-sm h-[100%]"></div>
+                        </div>
+                        <div
+                            class="flex items-center gap-2 px-2 py-1.5 rounded bg-emerald-500/10 border border-emerald-500/20 w-fit">
+                            <iconify-icon icon="solar:trending-up-linear" class="text-emerald-500"
+                                width="12"></iconify-icon>
+                            <span class="text-[10px] font-medium text-emerald-400">+12.5% vs last month</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Services / Value Prop -->
+    <section id="services" class="py-16 sm:py-24 px-4 sm:px-6 bg-[#080808] border-y border-neutral-900">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="mb-12 sm:mb-16 reveal text-center md:text-left">
+                <span class="text-xs font-bold tracking-widest uppercase text-neutral-500 mb-3 block">What I
+                    Deliver</span>
+                <h2 class="text-3xl md:text-3xl lg:text-4xl font-medium text-white tracking-tight">Solving business
+                    problems<br class="hidden sm:block"> with frontend logic.</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Service 1 -->
+                <div
+                    class="group p-6 sm:p-8 border border-neutral-800 bg-neutral-900/20 hover:bg-neutral-900/40 transition-all duration-300 reveal delay-100">
+                    <div class="w-12 h-12 relative mb-6 group-hover:-translate-y-1 transition-transform duration-300">
+                        <div
+                            class="absolute top-0 left-0 w-8 h-8 border border-neutral-600 bg-neutral-800/50 rounded z-10">
+                        </div>
+                        <div
+                            class="absolute top-2 left-2 w-8 h-8 border border-neutral-500 bg-neutral-800/80 rounded z-20 flex items-center justify-center">
+                            <div class="w-1 h-1 bg-white rounded-full"></div>
+                        </div>
+                        <div
+                            class="absolute top-4 left-4 w-8 h-8 border border-white bg-neutral-900 rounded z-30 flex items-center justify-center shadow-lg shadow-black/50">
+                            <iconify-icon icon="solar:devices-linear" width="16" class="text-white"></iconify-icon>
+                        </div>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-medium text-white mb-3">Responsive Architecture</h3>
+                    <p class="text-sm text-neutral-400 leading-relaxed mb-6">
+                        I build flexible, component-based systems that work flawlessly across all devices. No broken
+                        layouts, no mobile compromises.
+                    </p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center gap-2 text-xs text-neutral-500"><iconify-icon
+                                icon="solar:check-read-linear" class="text-emerald-500"></iconify-icon> Mobile-First
+                            Approach</li>
+                        <li class="flex items-center gap-2 text-xs text-neutral-500"><iconify-icon
+                                icon="solar:check-read-linear" class="text-emerald-500"></iconify-icon> Cross-Browser
+                            Tested</li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 -->
+                <div
+                    class="group p-6 sm:p-8 border border-neutral-800 bg-neutral-900/20 hover:bg-neutral-900/40 transition-all duration-300 reveal delay-200">
+                    <div class="w-12 h-12 relative mb-6 group-hover:-translate-y-1 transition-transform duration-300">
+                        <div class="absolute inset-0 bg-neutral-800/30 rounded border border-neutral-700"></div>
+                        <div
+                            class="absolute top-0 left-0 right-0 h-3 bg-neutral-800 border-b border-neutral-700 rounded-t flex items-center px-1.5 gap-1">
+                            <div class="w-1 h-1 rounded-full bg-neutral-500"></div>
+                            <div class="w-1 h-1 rounded-full bg-neutral-500"></div>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center text-white pt-2">
+                            <iconify-icon icon="solar:code-scan-linear" width="20"></iconify-icon>
+                        </div>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-medium text-white mb-3">Pixel-Perfect Implementation</h3>
+                    <p class="text-sm text-neutral-400 leading-relaxed mb-6">
+                        I bridge the gap between Figma and the browser. Your design intent is preserved with strict
+                        attention to spacing, typography, and motion.
+                    </p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center gap-2 text-xs text-neutral-500"><iconify-icon
+                                icon="solar:check-read-linear" class="text-emerald-500"></iconify-icon> Component
+                            Reusability</li>
+                        <li class="flex items-center gap-2 text-xs text-neutral-500"><iconify-icon
+                                icon="solar:check-read-linear" class="text-emerald-500"></iconify-icon> Design System
+                            Fidelity</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 -->
+                <div
+                    class="group p-6 sm:p-8 border border-neutral-800 bg-neutral-900/20 hover:bg-neutral-900/40 transition-all duration-300 reveal delay-300">
+                    <div class="w-12 h-12 relative mb-6 group-hover:-translate-y-1 transition-transform duration-300">
+                        <svg viewBox="0 0 100 100" class="w-full h-full text-neutral-700 transform -rotate-90">
+                            <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="8" fill="none"
+                                stroke-dasharray="251.2" stroke-dashoffset="60"></circle>
+                        </svg>
+                        <svg viewBox="0 0 100 100"
+                            class="absolute inset-0 w-full h-full text-white transform -rotate-90">
+                            <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="8" fill="none"
+                                stroke-dasharray="251.2" stroke-dashoffset="100" stroke-linecap="round"></circle>
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <iconify-icon icon="solar:bolt-linear" width="18" class="text-emerald-400"></iconify-icon>
+                        </div>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-medium text-white mb-3">Conversion Optimization</h3>
+                    <p class="text-sm text-neutral-400 leading-relaxed mb-6">
+                        Performance is a feature. I optimize load times and interaction states to reduce bounce rates
+                        and increase user trust.
+                    </p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center gap-2 text-xs text-neutral-500"><iconify-icon
+                                icon="solar:check-read-linear" class="text-emerald-500"></iconify-icon> Core Web Vitals
+                            Focus</li>
+                        <li class="flex items-center gap-2 text-xs text-neutral-500"><iconify-icon
+                                icon="solar:check-read-linear" class="text-emerald-500"></iconify-icon> Accessibility
+                            (a11y)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Selected Projects -->
+    <section id="work" class="py-16 sm:py-32 px-4 sm:px-6">
+        <div class="max-w-screen-2xl mx-auto">
+
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 sm:mb-24 reveal">
+                <div class="mb-4 md:mb-0">
+                    <span class="text-xs font-bold tracking-widest uppercase text-neutral-500 mb-3 block">
+                        Proof of Work
+                    </span>
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-medium tracking-tighter text-white">
+                        Selected Projects
+                    </h2>
+                </div>
+                <div class="hidden md:block pb-2">
+                    <p class="text-sm text-neutral-400">
+                        Frontend systems built to scale, perform, and convert real users.
+                    </p>
+                </div>
+            </div>
+
+            <div class="space-y-20 sm:space-y-32">
+
+
+                <!-- Project 1: Styx AI -->
+                <div class="group grid lg:grid-cols-12 gap-8 lg:gap-12 items-center reveal">
+                    <div class="lg:col-span-5 order-2 lg:order-1 space-y-6">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span
+                                class="px-2 py-1 bg-neutral-800 text-[10px] font-bold uppercase tracking-widest text-white rounded-sm">
+                                AI / Productivity
+                            </span>
+                            <span class="text-neutral-500 text-xs">2026</span>
+                        </div>
+
+                        <h3 class="text-2xl sm:text-3xl font-medium text-white">
+                            Styx AI — Workflow Orchestration
+                        </h3>
+
+                        <p class="text-neutral-400 leading-relaxed text-sm">
+                            A layer above your tools. Intelligence, integrated. Automate the mundane and focus on the
+                            meaningful with an AI-driven orchestrator that weaves silently into your existing workflow.
+                        </p>
+                        <div class="mt-3 flex items-start gap-2 text-xs text-neutral-500">
+                            <iconify-icon icon="solar:chart-linear" class="text-emerald-500 mt-0.5"
+                                width="14"></iconify-icon>
+                            <span><strong class="text-emerald-400">Cognitive load reduction</strong> via autonomous task
+                                prioritization</span>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="text-xs text-neutral-500 border border-neutral-800 px-2 py-1">Vanilla JS</span>
+                            <span class="text-xs text-neutral-500 border border-neutral-800 px-2 py-1">CSS3</span>
+                            <span class="text-xs text-neutral-500 border border-neutral-800 px-2 py-1">Automation
+                                Logic</span>
+                        </div>
+
+                        <a href="https://styx-pi.vercel.app/" target="_blank"
+                            class="inline-flex items-center gap-2 text-sm font-medium text-white border-b border-white/30 pb-1 hover:border-white transition-colors mt-4">
+                            Explore Project
+                            <iconify-icon icon="solar:arrow-right-up-linear"></iconify-icon>
+                        </a>
+                    </div>
+
+                    <div class="lg:col-span-7 order-1 lg:order-2 relative">
+                        <div
+                            class="relative overflow-hidden rounded-sm bg-neutral-900 aspect-[16/9] border border-neutral-800/50">
+                            <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors z-10">
+                            </div>
+                            <img src="styx ai.png" alt="Styx AI Interface"
+                                class="w-full h-full object-cover object-top grayscale opacity-90 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Umbral Studio -->
+                <div class="group grid lg:grid-cols-12 gap-8 lg:gap-12 items-center reveal">
+                    <div class="lg:col-span-7 relative">
+                        <div
+                            class="relative overflow-hidden rounded-sm bg-neutral-900 aspect-[16/9] border border-neutral-800/50">
+                            <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors z-10">
+                            </div>
+                            <img src="./umbral.png" alt="Umbral Studio Portfolio"
+                                class="w-full h-full object-cover object-top grayscale opacity-90 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out">
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span
+                                class="px-2 py-1 bg-neutral-800 text-[10px] font-bold uppercase tracking-widest text-white rounded-sm">
+                                Agency / Design
+                            </span>
+                            <span class="text-neutral-500 text-xs">2026</span>
+                        </div>
+
+                        <h3 class="text-2xl sm:text-3xl font-medium text-white">
+                            Umbral Studio — Strategic Design
+                        </h3>
+
+                        <p class="text-neutral-400 leading-relaxed text-sm">
+                            Premium, high-performance digital presence for founders. Bridging the gap between Figma and
+                            the browser with strict attention to spacing, typography, and motion.
+                        </p>
+                        <div class="mt-3 flex items-start gap-2 text-xs text-neutral-500">
+                            <iconify-icon icon="solar:chart-linear" class="text-emerald-500 mt-0.5"
+                                width="14"></iconify-icon>
+                            <span><strong class="text-emerald-400">High-performance</strong> metrics & conversion
+                                focused</span>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="text-xs text-neutral-500 border border-neutral-800 px-2 py-1">Vite</span>
+                            <span class="text-xs text-neutral-500 border border-neutral-800 px-2 py-1">Tailwind
+                                CSS</span>
+                            <span class="text-xs text-neutral-500 border border-neutral-800 px-2 py-1">Motion</span>
+                        </div>
+
+                        <a href="https://umbral-studio.vercel.app/" target="_blank"
+                            class="inline-flex items-center gap-2 text-sm font-medium text-white border-b border-white/30 pb-1 hover:border-white transition-colors mt-4">
+                            Explore Project
+                            <iconify-icon icon="solar:arrow-right-up-linear"></iconify-icon>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 3: FundFlow -->
+                <div class="group grid lg:grid-cols-12 gap-8 lg:gap-12 items-center reveal">
+                    <div class="lg:col-span-5 order-2 lg:order-1 space-y-6">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span
+                                class="px-2 py-1 bg-neutral-800 text-[10px] font-bold uppercase tracking-widest text-white rounded-sm">
+                                Fintech / Payments
+                            </span>
+                            <span class="text-neutral-500 text-xs">2025</span>
+                        </div>
+
+                        <h3 class="text-2xl sm:text-3xl font-medium text-white">
+                            FundFlow — Borderless Wallet
+                        </h3>
+
+                        <p class="text-neutral-400 leading-relaxed text-sm">
+                            Fluid finance for the new economy. Send, spend, and manage 50+ currencies instantly with
+                            bank-level security and real-time analytics.
+                        </p>
+                        <div class="mt-3 flex items-start gap-2 text-xs text-neutral-500">
+                            <iconify-icon icon="solar:chart-linear" class="text-emerald-500 mt-0.5"
+                                width="14"></iconify-icon>
+                            <span><strong class="text-emerald-400">35% friction reduction</strong> through optimized
+                                payment flow</span>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="text-xs text-neutral-500 border border-neutral-800 px-2 py-1">HTML5</span>
+                            <span class="text-xs text-neutral-500 border border-neutral-800 px-2 py-1">Tailwind
+                                CSS</span>
+                            <span class="text-xs text-neutral-500 border border-neutral-800 px-2 py-1">Fintech
+                                API</span>
+                        </div>
+
+                        <a href="https://fund-flow-five.vercel.app/" target="_blank"
+                            class="inline-flex items-center gap-2 text-sm font-medium text-white border-b border-white/30 pb-1 hover:border-white transition-colors mt-4">
+                            Explore Project
+                            <iconify-icon icon="solar:arrow-right-up-linear"></iconify-icon>
+                        </a>
+                    </div>
+
+                    <div class="lg:col-span-7 order-1 lg:order-2 relative">
+                        <div
+                            class="relative overflow-hidden rounded-sm bg-neutral-900 aspect-[16/9] border border-neutral-800/50">
+                            <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors z-10">
+                            </div>
+                            <img src="./fundflow.png" alt="FundFlow Payment Platform"
+                                class="w-full h-full object-cover object-top grayscale opacity-90 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Metrics / Impact -->
+    <section id="impact" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-neutral-900 bg-neutral-950/50">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-12 sm:gap-16 items-center reveal">
+                <div class="text-center lg:text-left">
+                    <h2 class="text-3xl font-medium text-white mb-6">Built for growth,<br>engineered for speed.</h2>
+                    <p class="text-neutral-400 text-sm leading-relaxed max-w-md mx-auto lg:mx-0 mb-4">
+                        My code isn't just clean; it's a revenue asset. I focus on metrics that matter to
+                        stakeholders—user retention, accessibility compliance, and load speed.
+                    </p>
+                    <div class="max-w-md mx-auto lg:mx-0 space-y-2 text-xs text-neutral-500">
+                        <p class="flex items-start gap-2">
+                            <iconify-icon icon="solar:check-circle-linear" class="text-emerald-500 mt-0.5"
+                                width="14"></iconify-icon>
+                            <span><strong class="text-neutral-400">Faster interactions</strong> = higher
+                                conversions</span>
+                        </p>
+                        <p class="flex items-start gap-2">
+                            <iconify-icon icon="solar:check-circle-linear" class="text-emerald-500 mt-0.5"
+                                width="14"></iconify-icon>
+                            <span><strong class="text-neutral-400">Accessibility compliance</strong> = broader audience
+                                reach</span>
+                        </p>
+                        <p class="flex items-start gap-2">
+                            <iconify-icon icon="solar:check-circle-linear" class="text-emerald-500 mt-0.5"
+                                width="14"></iconify-icon>
+                            <span><strong class="text-neutral-400">Performance optimization</strong> = reduced bounce
+                                rates</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-y-12 gap-x-4 sm:gap-x-8">
+                    <div class="border-l border-neutral-800 pl-4 sm:pl-6">
+                        <p class="text-3xl font-medium text-white mb-1 counter" data-target="10">0</p>
+                        <p class="text-xs text-neutral-500 uppercase tracking-wider">Devices Tested</p>
+                    </div>
+                    <div class="border-l border-neutral-800 pl-4 sm:pl-6">
+                        <p class="text-3xl font-medium text-white mb-1 counter" data-target="100">0</p>
+                        <p class="text-xs text-neutral-500 uppercase tracking-wider">Lighthouse</p>
+                    </div>
+                    <div class="border-l border-neutral-800 pl-4 sm:pl-6">
+                        <p class="text-3xl font-medium text-white mb-1"><span class="counter" data-target="0.1"
+                                data-decimal="true">0</span>s</p>
+                        <p class="text-xs text-neutral-500 uppercase tracking-wider">Interaction Delay</p>
+                    </div>
+                    <div class="border-l border-neutral-800 pl-4 sm:pl-6">
+                        <p class="text-3xl font-medium text-white mb-1">A11y</p>
+                        <p class="text-xs text-neutral-500 uppercase tracking-wider">Standard Compliance</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Infinite Testimonials Loop -->
+    <section class="py-16 sm:py-24 border-y border-neutral-900 bg-[#050505] overflow-hidden">
+        <div class="max-w-screen-2xl mx-auto px-6 mb-8 sm:mb-12">
+            <h2 class="text-xs font-bold tracking-widest uppercase text-neutral-500 reveal">Feedback from Collaborators
+            </h2>
+        </div>
+
+        <!-- Loop Container -->
+        <div class="flex flex-col gap-6 relative">
+            <!-- Fade Masks -->
+            <div
+                class="absolute inset-y-0 left-0 w-8 sm:w-32 bg-gradient-to-r from-[#050505] to-transparent z-10 pointer-events-none">
+            </div>
+            <div
+                class="absolute inset-y-0 right-0 w-8 sm:w-32 bg-gradient-to-l from-[#050505] to-transparent z-10 pointer-events-none">
+            </div>
+
+            <!-- Row 1: Left Scroll -->
+            <div class="w-full overflow-hidden">
+                <div class="scroller-content animate-scroll-left">
+                    <!-- Cards Batch 1 -->
+                    <div
+                        class="w-[300px] sm:w-[450px] p-6 sm:p-8 bg-neutral-900/30 border border-neutral-800 rounded-sm flex-shrink-0 hover:bg-neutral-900/50 transition-colors">
+                        <div class="flex gap-1 text-emerald-500 mb-4 text-xs"><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon></div>
+                        <p class="text-neutral-300 text-sm mb-3 italic">"Our delivery time dropped by 40% and client
+                            revisions became rare. The design-to-dev handoff is now seamless."</p>
+                        <div
+                            class="inline-flex items-center gap-1.5 px-2 py-1 bg-emerald-500/10 rounded text-[10px] text-emerald-400 mb-4">
+                            <iconify-icon icon="solar:chart-linear" width="10"></iconify-icon>
+                            <span>40% faster • Zero rework</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-8 h-8 rounded-full bg-neutral-800 flex items-center justify-center text-xs font-bold text-white">
+                                S</div>
+                            <div>
+                                <p class="text-white text-xs font-medium">Sarah Jenkins</p>
+                                <p class="text-neutral-600 text-[10px] uppercase">Agency Partner • Series A</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="w-[300px] sm:w-[450px] p-6 sm:p-8 bg-neutral-900/30 border border-neutral-800 rounded-sm flex-shrink-0 hover:bg-neutral-900/50 transition-colors">
+                        <div class="flex gap-1 text-emerald-500 mb-4 text-xs"><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon></div>
+                        <p class="text-neutral-300 text-sm mb-3 italic">"The refactor fixed our mobile issues and
+                            improved conversion by 28% in the first month. Our most stable feature now."</p>
+                        <div
+                            class="inline-flex items-center gap-1.5 px-2 py-1 bg-emerald-500/10 rounded text-[10px] text-emerald-400 mb-4">
+                            <iconify-icon icon="solar:chart-linear" width="10"></iconify-icon>
+                            <span>+28% mobile conversion</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-8 h-8 rounded-full bg-neutral-800 flex items-center justify-center text-xs font-bold text-white">
+                                M</div>
+                            <div>
+                                <p class="text-white text-xs font-medium">Mike Ross</p>
+                                <p class="text-neutral-600 text-[10px] uppercase">SaaS Founder • Bootstrapped</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="w-[300px] sm:w-[450px] p-6 sm:p-8 bg-neutral-900/30 border border-neutral-800 rounded-sm flex-shrink-0 hover:bg-neutral-900/50 transition-colors">
+                        <div class="flex gap-1 text-emerald-500 mb-4 text-xs"><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon></div>
+                        <p class="text-neutral-300 text-sm italic mb-6">"Extremely fast turnaround time without
+                            sacrificing code quality. A rare find."</p>
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-8 h-8 rounded-full bg-neutral-800 flex items-center justify-center text-xs font-bold text-white">
+                                D</div>
+                            <div>
+                                <p class="text-white text-xs font-medium">David Chen</p>
+                                <p class="text-neutral-600 text-[10px] uppercase">CTO, TechStart</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Duplicate Batch 1 for Loop -->
+                    <div
+                        class="w-[300px] sm:w-[450px] p-6 sm:p-8 bg-neutral-900/30 border border-neutral-800 rounded-sm flex-shrink-0 hover:bg-neutral-900/50 transition-colors">
+                        <div class="flex gap-1 text-emerald-500 mb-4 text-xs"><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon></div>
+                        <p class="text-neutral-300 text-sm mb-3 italic">"Our delivery time dropped by 40% and client
+                            revisions became rare. The design-to-dev handoff is now seamless."</p>
+                        <div
+                            class="inline-flex items-center gap-1.5 px-2 py-1 bg-emerald-500/10 rounded text-[10px] text-emerald-400 mb-4">
+                            <iconify-icon icon="solar:chart-linear" width="10"></iconify-icon>
+                            <span>40% faster • Zero rework</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-8 h-8 rounded-full bg-neutral-800 flex items-center justify-center text-xs font-bold text-white">
+                                S</div>
+                            <div>
+                                <p class="text-white text-xs font-medium">Sarah Jenkins</p>
+                                <p class="text-neutral-600 text-[10px] uppercase">Agency Partner • Series A</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="w-[300px] sm:w-[450px] p-6 sm:p-8 bg-neutral-900/30 border border-neutral-800 rounded-sm flex-shrink-0 hover:bg-neutral-900/50 transition-colors">
+                        <div class="flex gap-1 text-emerald-500 mb-4 text-xs"><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon></div>
+                        <p class="text-neutral-300 text-sm mb-3 italic">"The refactor fixed our mobile issues and
+                            improved conversion by 28% in the first month. Our most stable feature now."</p>
+                        <div
+                            class="inline-flex items-center gap-1.5 px-2 py-1 bg-emerald-500/10 rounded text-[10px] text-emerald-400 mb-4">
+                            <iconify-icon icon="solar:chart-linear" width="10"></iconify-icon>
+                            <span>+28% mobile conversion</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-8 h-8 rounded-full bg-neutral-800 flex items-center justify-center text-xs font-bold text-white">
+                                M</div>
+                            <div>
+                                <p class="text-white text-xs font-medium">Mike Ross</p>
+                                <p class="text-neutral-600 text-[10px] uppercase">SaaS Founder • Bootstrapped</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="w-[300px] sm:w-[450px] p-6 sm:p-8 bg-neutral-900/30 border border-neutral-800 rounded-sm flex-shrink-0 hover:bg-neutral-900/50 transition-colors">
+                        <div class="flex gap-1 text-emerald-500 mb-4 text-xs"><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon></div>
+                        <p class="text-neutral-300 text-sm italic mb-6">"Extremely fast turnaround time without
+                            sacrificing code quality. A rare find."</p>
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-8 h-8 rounded-full bg-neutral-800 flex items-center justify-center text-xs font-bold text-white">
+                                D</div>
+                            <div>
+                                <p class="text-white text-xs font-medium">David Chen</p>
+                                <p class="text-neutral-600 text-[10px] uppercase">CTO, TechStart</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 2: Right Scroll -->
+            <div class="w-full overflow-hidden">
+                <div class="scroller-content animate-scroll-right">
+                    <!-- Cards Batch 2 -->
+                    <div
+                        class="w-[300px] sm:w-[450px] p-6 sm:p-8 bg-neutral-900/30 border border-neutral-800 rounded-sm flex-shrink-0 hover:bg-neutral-900/50 transition-colors">
+                        <div class="flex gap-1 text-emerald-500 mb-4 text-xs"><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon></div>
+                        <p class="text-neutral-300 text-sm italic mb-6">"The performance improvements were immediate.
+                            Our bounce rate dropped by 20% in the first week."</p>
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-8 h-8 rounded-full bg-neutral-800 flex items-center justify-center text-xs font-bold text-white">
+                                A</div>
+                            <div>
+                                <p class="text-white text-xs font-medium">Alex Morgan</p>
+                                <p class="text-neutral-600 text-[10px] uppercase">Product Owner</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="w-[300px] sm:w-[450px] p-6 sm:p-8 bg-neutral-900/30 border border-neutral-800 rounded-sm flex-shrink-0 hover:bg-neutral-900/50 transition-colors">
+                        <div class="flex gap-1 text-emerald-500 mb-4 text-xs"><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon></div>
+                        <p class="text-neutral-300 text-sm italic mb-6">"I appreciate the communication skills as much
+                            as the coding ability. A true professional."</p>
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-8 h-8 rounded-full bg-neutral-800 flex items-center justify-center text-xs font-bold text-white">
+                                E</div>
+                            <div>
+                                <p class="text-white text-xs font-medium">Emily Watson</p>
+                                <p class="text-neutral-600 text-[10px] uppercase">Creative Director</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="w-[300px] sm:w-[450px] p-6 sm:p-8 bg-neutral-900/30 border border-neutral-800 rounded-sm flex-shrink-0 hover:bg-neutral-900/50 transition-colors">
+                        <div class="flex gap-1 text-emerald-500 mb-4 text-xs"><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon></div>
+                        <p class="text-neutral-300 text-sm italic mb-6">"Helped us migrate from jQuery to React without
+                            stopping business operations."</p>
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-8 h-8 rounded-full bg-neutral-800 flex items-center justify-center text-xs font-bold text-white">
+                                J</div>
+                            <div>
+                                <p class="text-white text-xs font-medium">James P.</p>
+                                <p class="text-neutral-600 text-[10px] uppercase">Senior Dev</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Duplicate Batch 2 for Loop -->
+                    <div
+                        class="w-[300px] sm:w-[450px] p-6 sm:p-8 bg-neutral-900/30 border border-neutral-800 rounded-sm flex-shrink-0 hover:bg-neutral-900/50 transition-colors">
+                        <div class="flex gap-1 text-emerald-500 mb-4 text-xs"><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon></div>
+                        <p class="text-neutral-300 text-sm italic mb-6">"The performance improvements were immediate.
+                            Our bounce rate dropped by 20% in the first week."</p>
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-8 h-8 rounded-full bg-neutral-800 flex items-center justify-center text-xs font-bold text-white">
+                                A</div>
+                            <div>
+                                <p class="text-white text-xs font-medium">Alex Morgan</p>
+                                <p class="text-neutral-600 text-[10px] uppercase">Product Owner</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="w-[300px] sm:w-[450px] p-6 sm:p-8 bg-neutral-900/30 border border-neutral-800 rounded-sm flex-shrink-0 hover:bg-neutral-900/50 transition-colors">
+                        <div class="flex gap-1 text-emerald-500 mb-4 text-xs"><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon></div>
+                        <p class="text-neutral-300 text-sm italic mb-6">"I appreciate the communication skills as much
+                            as the coding ability. A true professional."</p>
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-8 h-8 rounded-full bg-neutral-800 flex items-center justify-center text-xs font-bold text-white">
+                                E</div>
+                            <div>
+                                <p class="text-white text-xs font-medium">Emily Watson</p>
+                                <p class="text-neutral-600 text-[10px] uppercase">Creative Director</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="w-[300px] sm:w-[450px] p-6 sm:p-8 bg-neutral-900/30 border border-neutral-800 rounded-sm flex-shrink-0 hover:bg-neutral-900/50 transition-colors">
+                        <div class="flex gap-1 text-emerald-500 mb-4 text-xs"><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon><iconify-icon
+                                icon="solar:star-bold"></iconify-icon></div>
+                        <p class="text-neutral-300 text-sm italic mb-6">"Helped us migrate from jQuery to React without
+                            stopping business operations."</p>
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-8 h-8 rounded-full bg-neutral-800 flex items-center justify-center text-xs font-bold text-white">
+                                J</div>
+                            <div>
+                                <p class="text-white text-xs font-medium">James P.</p>
+                                <p class="text-neutral-600 text-[10px] uppercase">Senior Dev</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About & Skills -->
+    <section id="about" class="py-16 sm:py-24 px-4 sm:px-6 bg-[#080808]">
+        <div class="max-w-screen-2xl mx-auto grid lg:grid-cols-12 gap-12 lg:gap-16">
+            <div class="lg:col-span-5 reveal text-center lg:text-left">
+                <h2 class="text-3xl font-medium text-white mb-6">More than just code.</h2>
+                <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+                    I position myself as a technical partner, not just a ticket-closer. My background allows me to
+                    understand both the creative vision and the engineering constraints of a project.
+                </p>
+
+                <!-- Process Overview -->
+                <div class="mb-8">
+                    <h3 class="text-white text-xs font-medium mb-3 uppercase tracking-wider text-neutral-400">How I Work
+                    </h3>
+                    <div class="flex flex-wrap gap-4 sm:gap-6 text-xs">
+                        <div class="flex items-center gap-2">
+                            <div
+                                class="w-5 h-5 rounded-full bg-emerald-500/10 flex items-center justify-center flex-shrink-0">
+                                <span class="text-emerald-400 text-[10px] font-bold">1</span>
+                            </div>
+                            <span class="text-neutral-400">Discovery</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div
+                                class="w-5 h-5 rounded-full bg-emerald-500/10 flex items-center justify-center flex-shrink-0">
+                                <span class="text-emerald-400 text-[10px] font-bold">2</span>
+                            </div>
+                            <span class="text-neutral-400">Build</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div
+                                class="w-5 h-5 rounded-full bg-emerald-500/10 flex items-center justify-center flex-shrink-0">
+                                <span class="text-emerald-400 text-[10px] font-bold">3</span>
+                            </div>
+                            <span class="text-neutral-400">Optimize</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 justify-center lg:justify-start">
+                    <a href="#"
+                        class="text-xs font-bold uppercase tracking-widest text-white border-b border-white pb-1">Download
+                        CV</a>
+                    <a href="https://github.com" target="_blank"
+                        class="text-xs font-bold uppercase tracking-widest text-neutral-500 hover:text-white border-b border-transparent hover:border-white pb-1 transition-all">GitHub</a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 reveal delay-200">
+                <div class="grid sm:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-white text-sm font-medium mb-4 flex items-center gap-2">
+                            <iconify-icon icon="solar:code-square-linear" class="text-neutral-500"></iconify-icon> Core
+                            Stack
+                        </h4>
+                        <ul class="space-y-2 text-sm text-neutral-400">
+                            <li class="border-b border-neutral-900 pb-2">JavaScript (ES6+) / TypeScript</li>
+                            <li class="border-b border-neutral-900 pb-2">React / Next.js</li>
+                            <li class="border-b border-neutral-900 pb-2">Tailwind CSS / CSS Modules</li>
+                            <li class="border-b border-neutral-900 pb-2">HTML5 / Semantic Markup</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-white text-sm font-medium mb-4 flex items-center gap-2">
+                            <iconify-icon icon="solar:briefcase-linear" class="text-neutral-500"></iconify-icon>
+                            Professional Focus
+                        </h4>
+                        <ul class="space-y-2 text-sm text-neutral-400">
+                            <li class="border-b border-neutral-900 pb-2">Design System Implementation</li>
+                            <li class="border-b border-neutral-900 pb-2">API Integration &amp; State</li>
+                            <li class="border-b border-neutral-900 pb-2">Performance Optimization</li>
+                            <li class="border-b border-neutral-900 pb-2">Collaborative Git Workflow</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section id="contact"
+        class="py-24 sm:py-32 px-4 sm:px-6 min-h-[60vh] flex flex-col justify-center items-center text-center border-t border-neutral-900 relative overflow-hidden">
+        <div
+            class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-neutral-900/40 via-[#050505] to-[#050505] pointer-events-none">
+        </div>
+
+        <div class="relative z-10 max-w-2xl mx-auto reveal w-full">
+            <div
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white text-xs font-medium mb-8">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                Now accepting projects for Q3
+            </div>
+
+            <h2 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium tracking-tighter text-white mb-8">
+                Ready to scale?
+            </h2>
+            <p class="text-base sm:text-lg text-neutral-400 mb-6 font-light px-4">
+                I help funded startups, SaaS teams, and product-focused businesses build high-converting, robust web
+                interfaces.
+            </p>
+
+            <!-- Pre-qualification Info -->
+            <div class="mb-10 flex flex-wrap justify-center gap-3 text-[11px] text-neutral-600 px-4">
+                <span class="flex items-center gap-1.5">
+                    <div class="w-1 h-1 rounded-full bg-emerald-500"></div>
+                    Serious products
+                </span>
+                <span class="flex items-center gap-1.5">
+                    <div class="w-1 h-1 rounded-full bg-emerald-500"></div>
+                    4-12 week engagements
+                </span>
+                <span class="flex items-center gap-1.5">
+                    <div class="w-1 h-1 rounded-full bg-emerald-500"></div>
+                    24h response
+                </span>
+            </div>
+
+            <form id="contact-form" class="w-full max-w-md mx-auto space-y-4 text-left">
+                <!-- Replace with your actual Web3Forms Access Key: https://web3forms.com/ -->
+                <input type="hidden" name="access_key" value="ec98c06b-bd8b-4ad3-a27f-e059191e5820">
+                <input type="hidden" name="subject" value="New Contact Form Submission">
+                <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+                <div>
+                    <input type="email" name="email" placeholder="Your work email" required
+                        class="w-full bg-neutral-900/50 border border-neutral-800 rounded-sm p-4 text-white text-sm focus:outline-none focus:border-white transition-colors">
+                </div>
+                <div>
+                    <textarea name="message" rows="3" placeholder="Briefly describe your project..." required
+                        class="w-full bg-neutral-900/50 border border-neutral-800 rounded-sm p-4 text-white text-sm focus:outline-none focus:border-white transition-colors"></textarea>
+                </div>
+                <button type="submit" id="submit-btn"
+                    class="w-full bg-white text-black font-semibold text-sm uppercase tracking-wide py-4 rounded-sm hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2">
+                    <span id="btn-text">Get in Touch</span>
+                    <iconify-icon id="btn-loader" icon="svg-spinners:180-ring-with-bg" class="hidden"
+                        width="18"></iconify-icon>
+                </button>
+                <div id="form-result" class="text-xs text-center mt-2 hidden"></div>
+            </form>
+
+            <p class="mt-8 text-xs text-neutral-600">
+                Prefer email? <a href="mailto:brallen1108@gmail.com"
+                    class="text-neutral-400 underline hover:text-white">brallen1108@gmail.com</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 border-t border-neutral-900 bg-[#050505]">
+        <div class="max-w-screen-2xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <p class="text-white text-sm font-medium">John Obokparo</p>
+                <p class="text-neutral-500 text-xs mt-1">Frontend Developer • Remote Worldwide</p>
+            </div>
+
+            <div class="flex items-center gap-6 text-neutral-500">
+                <a href="#" class="hover:text-white transition-colors"><iconify-icon icon="solar:brand-github-linear"
+                        width="20"></iconify-icon></a>
+                <a href="#" class="hover:text-white transition-colors"><iconify-icon icon="solar:brand-linkedin-linear"
+                        width="20"></iconify-icon></a>
+                <a href="#" class="hover:text-white transition-colors"><iconify-icon icon="solar:brand-twitter-linear"
+                        width="20"></iconify-icon></a>
+            </div>
+
+            <div class="text-neutral-600 text-[10px] uppercase tracking-widest">
+                © 2026. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Reveal Animation
+        const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) { entry.target.classList.add('active'); }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Smooth Parallax
+        document.addEventListener('mousemove', (e) => {
+            const shapes = document.querySelectorAll('.parallax-bg');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            shapes.forEach((shape, index) => {
+                const speed = (index + 1) * 20;
+                shape.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const openIcon = document.getElementById('open-icon');
+        const closeIcon = document.getElementById('close-icon');
+        let isMenuOpen = false;
+
+        const openMenu = () => {
+            mobileMenu.classList.remove('hidden-menu');
+            mobileMenu.classList.add('visible-menu');
+            openIcon.classList.add('hidden');
+            closeIcon.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            isMenuOpen = true;
+            if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
+        };
+
+        const closeMenu = () => {
+            mobileMenu.classList.add('hidden-menu');
+            mobileMenu.classList.remove('visible-menu');
+            openIcon.classList.remove('hidden');
+            closeIcon.classList.add('hidden');
+            document.body.style.overflow = '';
+            isMenuOpen = false;
+            if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+        };
+
+        if (menuBtn) {
+            menuBtn.addEventListener('click', () => {
+                if (isMenuOpen) closeMenu(); else openMenu();
+            });
+        }
+
+        // Smooth scrolling for internal links (desktop + mobile) and close mobile menu on small screens
+        const navEl = document.querySelector('nav');
+        const navHeight = (navEl && navEl.offsetHeight) ? navEl.offsetHeight : 70;
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                // allow external or javascript: links to behave normally
+                if (!href) return;
+
+                // If href is just '#', scroll to top
+                if (href === '#') {
+                    e.preventDefault();
+                    if (isMenuOpen) closeMenu();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    return;
+                }
+
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    const targetY = window.pageYOffset + target.getBoundingClientRect().top - navHeight - 8;
+                    if (isMenuOpen) closeMenu();
+                    window.scrollTo({ top: targetY, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Counter Animation for Metrics
+        const counterAnimationOptions = { threshold: 0.5 };
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('counting')) {
+                    entry.target.classList.add('counting');
+                    const counters = entry.target.querySelectorAll('.counter');
+                    counters.forEach(counter => {
+                        const target = parseFloat(counter.getAttribute('data-target'));
+                        const isDecimal = counter.getAttribute('data-decimal') === 'true';
+                        const duration = 2000;
+                        const start = Date.now();
+
+                        const animate = () => {
+                            const elapsed = Date.now() - start;
+                            const progress = Math.min(elapsed / duration, 1);
+                            const current = target * progress;
+
+                            if (isDecimal) {
+                                counter.textContent = current.toFixed(1);
+                            } else {
+                                counter.textContent = Math.floor(current);
+                                if (target === 100) counter.textContent += '%';
+                                else if (target === 10) counter.textContent += '+';
+                            }
+
+                            if (progress < 1) {
+                                requestAnimationFrame(animate);
+                            } else {
+                                if (isDecimal) {
+                                    counter.textContent = target.toFixed(1);
+                                } else {
+                                    counter.textContent = target;
+                                    if (target === 100) counter.textContent += '%';
+                                    else if (target === 10) counter.textContent += '+';
+                                }
+                                counter.classList.add('animated');
+                                setTimeout(() => counter.classList.remove('animated'), 500);
+                            }
+                        };
+                        animate();
+                    });
+                }
+            });
+        }, counterAnimationOptions);
+
+        const impactSection = document.getElementById('impact');
+        if (impactSection) counterObserver.observe(impactSection);
+
+        // Form Submission Handler
+        const contactForm = document.getElementById('contact-form');
+        const formResult = document.getElementById('form-result');
+        const submitBtn = document.getElementById('submit-btn');
+        const btnText = document.getElementById('btn-text');
+        const btnLoader = document.getElementById('btn-loader');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                // Form Validation
+                if (!contactForm.checkValidity()) {
+                    contactForm.reportValidity();
+                    return;
+                }
+
+                // UI State: Loading
+                submitBtn.disabled = true;
+                btnText.textContent = 'Sending...';
+                btnLoader.classList.remove('hidden');
+                formResult.classList.add('hidden');
+
+                const formData = new FormData(contactForm);
+                const object = Object.fromEntries(formData);
+                const json = JSON.stringify(object);
+
+                fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: json
+                })
+                    .then(async (response) => {
+                        let result = await response.json();
+                        if (response.status == 200) {
+                            formResult.textContent = "Thank you! Your message has been sent successfully.";
+                            formResult.className = "text-xs text-center mt-3 text-emerald-500 font-medium animate-pulse";
+                            contactForm.reset();
+                        } else {
+                            console.log(response);
+                            formResult.textContent = result.message || "Something went wrong. Please try again.";
+                            formResult.className = "text-xs text-center mt-3 text-red-500 font-medium";
+                        }
+                    })
+                    .catch(error => {
+                        console.log(error);
+                        formResult.textContent = "Something went wrong. Please check your connection.";
+                        formResult.className = "text-xs text-center mt-3 text-red-500 font-medium";
+                    })
+                    .then(() => {
+                        // UI State: Reset
+                        submitBtn.disabled = false;
+                        btnText.textContent = 'Get in Touch';
+                        btnLoader.classList.add('hidden');
+                        formResult.classList.remove('hidden');
+
+                        // Hide success message after 5 seconds
+                        setTimeout(() => {
+                            formResult.classList.add('hidden');
+                        }, 5000);
+                    });
+            });
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,9 @@
+# Ignore everything
+*
+
+# Allow only portfolio files
+!.gitignore
+!index.html
+!styx ai.png
+!umbral.png
+!fundflow.png
